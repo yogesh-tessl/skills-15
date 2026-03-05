@@ -1,6 +1,6 @@
 ---
 name: cos-plugin
-description: Create, structure, and publish Lua plugins for the Cosine CLI2. Use when a user wants to build a plugin that hooks into the Cosine agent's event bus — to react to stream events, checkpoints, subagent completions, or any other agent activity — and optionally submit actions back (nudges, confirmations). Covers the plugin manifest format (PLUGIN.md), the Lua API (cos.on, cos.ipc, cos.http, cos.fs, cos.exec), all 22 event kinds, and how to publish the plugin as a git repo so others can install it with `cos plugin install <url>`.
+description: Create, structure, and publish Lua plugins for the Cosine CLI2. Use when building plugins that hook into the agent event bus, react to stream and checkpoint events, and submit actions back (nudges, confirmations). Covers PLUGIN.md, the Lua API (cos.on, cos.ipc, cos.http, cos.fs, cos.exec), all event kinds, and publishing for installation via `cos plugin install <url>`.
 ---
 
 # Cosine CLI Plugin Skill
