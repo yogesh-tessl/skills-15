@@ -1,6 +1,6 @@
 ---
 name: cos-plugin
-description: Create, structure, and publish Lua plugins for the Cosine CLI2. Use when building plugins that hook into the agent event bus, react to stream and checkpoint events, and submit actions back (nudges, confirmations). Covers PLUGIN.md, the Lua API (cos.on, cos.ipc, cos.http, cos.fs, cos.exec), all event kinds, and publishing for installation via `cos plugin install <url>`.
+description: "Create, structure, and publish Lua plugins for the Cosine CLI2. Use when building plugins that hook into the agent event bus, react to stream and checkpoint events, and submit actions back (nudges, confirmations). Covers PLUGIN.md, the Lua API (cos.on, cos.ipc, cos.http, cos.fs, cos.exec), all event kinds, and publishing for installation via cos plugin install."
 ---
 
 # Cosine CLI Plugin Skill
@@ -11,8 +11,8 @@ Plugins are Lua scripts that run inside the Cosine CLI, subscribing to the agent
 
 - Loaded from `~/.cosine/plugins/<name>/` at CLI startup
 - Installed via `cos plugin install https://github.com/user/repo.git`
-- Each plugin runs in an isolated Lua 5.2 VM (Shopify/go-lua — pure Go, no CGo)
-- Sandboxed: `cos.fs` is restricted to plugin dir; `dofile`/`loadfile`/`os`/`io` are removed
+- Each plugin runs in an isolated Lua 5.2 VM with a sandboxed stdlib (`dofile`/`loadfile`/`os`/`io` are removed)
+- `cos.fs` is restricted to the plugin's own directory
 - Events arrive synchronously from the agent's EventBus
 
 ## Plugin Structure
@@ -102,8 +102,10 @@ All 22 event kinds and their data fields: [references/events.md](references/even
 1. **Create** `PLUGIN.md` and `plugin.lua` (copy from `assets/skeleton/`)
 2. **Implement** callbacks using `cos.on()`
 3. **Test locally**: copy plugin dir to `~/.cosine/plugins/<name>/` and run `cos`
-4. **Publish**: push to a public git repo
-5. **Install**: `cos plugin install https://github.com/user/repo.git`
+4. **Verify**: run `cos plugin list` to confirm the plugin is loaded and events are registered correctly
+5. **Publish**: push to a public git repo
+6. **Install**: `cos plugin install https://github.com/user/repo.git`
+7. **Confirm**: run `cos plugin list` again on the target machine to verify installation
 
 ## Key Patterns
 
@@ -132,7 +134,6 @@ end)
 local function load_state()
   local data, err = cos.fs.read("state.json")
   if not err and data and data ~= "" then
-    -- parse manually (no json lib) or use simple key=value format
     return data
   end
   return nil
